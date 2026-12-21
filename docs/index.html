@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trợ lý GV Poly – điểm danh & coi thi cho giảng viên FPT Polytechnic</title>
+<meta name="description" content="Tự cập nhật điểm danh các lớp đang dạy, lọc sinh viên vắng nhiều, nhắc điểm danh, xuất lịch; giao diện gọn cho trang coi thi e360.">
+<link rel="icon" href="icon128.png">
+<style>
+  :root {
+    --or: #f27024; --pink: #ef4f6b; --ink: #1f2430; --muted: #646b78; --line: #efe7df; --bg: #fffaf5;
+    --hero: linear-gradient(120deg, #f27024 0%, #f5813a 45%, #ef4f6b 100%);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 16px/1.6 system-ui, "Segoe UI", Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  a { color: var(--or); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* ===== Hero ===== */
+  .hero { position: relative; overflow: hidden; color: #fff; background: var(--hero); padding: 28px 0 120px; }
+  .hero .blob { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, .12); pointer-events: none; }
+  .hero .b1 { width: 520px; height: 520px; right: -160px; top: -260px; }
+  .hero .b2 { width: 300px; height: 300px; left: -120px; bottom: -170px; background: rgba(255, 255, 255, .08); }
+  .hero .b3 { width: 90px; height: 90px; left: 46%; top: 60px; background: rgba(255, 255, 255, .1); }
+  nav { display: flex; align-items: center; gap: 12px; position: relative; }
+  nav img { width: 40px; height: 40px; border-radius: 11px; background: #fff; padding: 3px; box-shadow: 0 6px 18px rgba(0, 0, 0, .18); }
+  nav b { font-size: 18px; }
+  nav .sp { flex: 1; }
+  nav a { color: #fff; text-decoration: none; opacity: .9; font-weight: 600; font-size: 15px; }
+  nav a:hover { opacity: 1; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; margin-top: 64px; position: relative; }
+  h1 { font-size: 46px; line-height: 1.12; margin: 0 0 18px; letter-spacing: -.5px; }
+  .lead { font-size: 19px; opacity: .95; margin: 0 0 30px; max-width: 540px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; border-radius: 14px; padding: 15px 26px; font-size: 17px; transition: transform .15s, box-shadow .15s; }
+  .btn.main { background: #fff; color: var(--or); box-shadow: 0 12px 30px rgba(120, 30, 0, .25); }
+  .btn.main:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(120, 30, 0, .3); }
+  .btn.ghost { color: #fff; border: 2px solid rgba(255, 255, 255, .6); padding: 13px 22px; }
+  .btn.ghost:hover { background: rgba(255, 255, 255, .12); }
+  .meta { margin-top: 16px; font-size: 14px; opacity: .85; }
+
+  /* Popup minh họa */
+  .mock { background: #fbf7f3; border-radius: 18px; box-shadow: 0 30px 60px rgba(90, 20, 0, .35); overflow: hidden; color: var(--ink); transform: rotate(1.5deg); max-width: 390px; justify-self: center; width: 100%; }
+  .mock .mh { background: var(--hero); color: #fff; padding: 14px 16px 20px; display: flex; gap: 10px; align-items: center; }
+  .mock .mh i { width: 32px; height: 32px; border-radius: 9px; background: #fff; display: grid; place-items: center; color: var(--or); font-style: normal; font-weight: 900; }
+  .mock .mh small { display: block; opacity: .9; font-size: 12px; }
+  .mock .mh .pill { margin-left: auto; background: #fff; color: var(--or); border-radius: 999px; font-size: 12px; font-weight: 700; padding: 4px 11px; }
+  .mock .grp { background: #fff; margin: -8px 10px 10px; border-radius: 12px; box-shadow: 0 6px 20px rgba(242, 112, 36, .08); position: relative; }
+  .mock .grp + .grp { margin-top: 0; }
+  .mock .sub { font-size: 11px; font-weight: 800; letter-spacing: .6px; color: var(--or); padding: 9px 14px 4px; }
+  .mock .row { display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-top: 1px solid var(--line); font-size: 14px; }
+  .mock .sub + .row { border-top: 0; }
+  .mock .row div { flex: 1; }
+  .mock .row span { display: block; font-size: 12px; color: var(--muted); }
+  .tag { border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .t-red { background: #fde8e6; color: #d93025; } .t-or { background: #fdeedc; color: #e8710a; } .t-ok { background: #e6f4ea; color: #188038; } .t-y { background: #fbf3d0; color: #a87c00; }
+
+  /* ===== Nội dung ===== */
+  section { padding: 72px 0; }
+  .steps { margin-top: -88px; position: relative; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 10px 40px rgba(242, 112, 36, .08); }
+  .steps .card { padding: 30px 32px; }
+  h2 { font-size: 30px; margin: 0 0 8px; letter-spacing: -.3px; }
+  .sub2 { color: var(--muted); margin: 0 0 28px; }
+  ol.st { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: s; }
+  ol.st li { counter-increment: s; background: #fffaf5; border: 1px solid var(--line); border-radius: 16px; padding: 20px 20px 18px; }
+  ol.st li::before { content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--hero); color: #fff; font-weight: 800; margin-bottom: 12px; }
+  ol.st li > b { display: block; margin-bottom: 4px; }
+  ol.st p { margin: 0; color: var(--muted); font-size: 15px; }
+  kbd { font: 600 13px/1 system-ui; background: #fff; border: 1px solid #ddd; border-bottom-width: 2px; border-radius: 6px; padding: 2px 6px; }
+  .feat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .feat .card { padding: 24px; }
+  .feat .ic { font-size: 28px; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: #fff1e6; margin-bottom: 12px; }
+  .feat h3 { margin: 0 0 6px; font-size: 18px; }
+  .feat p { margin: 0; color: var(--muted); font-size: 15px; }
+  .upd { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; padding: 34px 36px; }
+  .upd .demo { background: var(--hero); border-radius: 16px; padding: 34px; display: grid; place-items: center; }
+  .upd .demo span { background: #fff; color: var(--or); font-weight: 800; border-radius: 999px; padding: 10px 22px; box-shadow: 0 0 0 10px rgba(255, 255, 255, .2); }
+  .note { background: #fff7ef; border: 1px dashed #f3c39c; border-radius: 14px; padding: 16px 18px; font-size: 15px; color: #6b4a33; }
+  details { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 700; }
+  details p { color: var(--muted); margin: 10px 0 2px; }
+  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 30px 0 50px; }
+
+  @media (max-width: 860px) {
+    .hero-grid, .upd { grid-template-columns: 1fr; }
+    h1 { font-size: 36px; }
+    ol.st, .feat { grid-template-columns: 1fr; }
+    .mock { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  <div class="wrap">
+    <nav>
+      <img src="icon128.png" alt="">
+      <b>Trợ lý GV Poly</b>
+      <span class="sp"></span>
+      <a href="#cai-dat">Cài đặt</a>
+      <a href="#tinh-nang">Tính năng</a>
+      <a href="#cap-nhat">Cập nhật</a>
+      <a href="https://github.com/huyhoa308/fpoly-extension">GitHub</a>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <h1>Điểm danh và coi thi, gọn trong một tiện ích.</h1>
+        <p class="lead">Tiện ích Chrome cho giảng viên FPT Polytechnic: tự cập nhật điểm danh trên gv.poly.edu.vn, lọc ngay sinh viên sắp bị cấm thi, nhắc khi chưa điểm danh, và làm gọn trang coi thi e360.</p>
+        <div class="cta">
+          <a class="btn main" href="CaiDat.bat" download>⬇ Tải bộ cài (Windows)</a>
+          <a class="btn ghost" href="#cai-dat">Xem cách cài</a>
+        </div>
+        <div class="meta">Miễn phí · Dữ liệu chỉ lưu trong trình duyệt của bạn · Chrome, Edge</div>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="mh"><i>✓</i><div><b>Trợ lý GV Poly</b><small>Cập nhật: 2 phút trước</small></div><span class="pill">⬆ Cập nhật</span></div>
+        <div class="grp">
+          <div class="sub">HÔM NAY</div>
+          <div class="row"><div><b>Ca 1 · 07:15–09:15 · LOP-A</b><span>MON101 · P301</span></div><span class="tag t-red">Chưa điểm danh</span></div>
+          <div class="row"><div><b>Ca 4 · 14:10–16:10 · LOP-B</b><span>MON102 · P402</span></div><span class="tag t-ok">Đã điểm danh</span></div>
+        </div>
+        <div class="grp">
+          <div class="sub">CÁC LỚP ĐANG DẠY</div>
+          <div class="row"><div><b>LOP-A · MON101</b><span>32 SV</span></div><span class="tag t-red">2 đã quá</span><span class="tag t-or">3 sắp quá</span></div>
+          <div class="row"><div><b>LOP-B · MON102</b><span>28 SV</span></div><span class="tag t-y">4 cảnh báo</span></div>
+          <div class="row"><div><b>LOP-C · MON103</b><span>30 SV</span></div><span class="tag t-ok">Ổn</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="steps" id="cai-dat">
+  <div class="wrap">
+    <div class="card">
+      <h2>Cài trong 1 phút</h2>
+      <p class="sub2">Chỉ cần làm một lần. Từ đó về sau, bản mới chỉ cần bấm một nút.</p>
+      <ol class="st">
+        <li><b>Tải và chạy bộ cài</b><p>Bấm <b>Tải bộ cài</b> ở trên rồi mở file <b>CaiDat.bat</b>. Bộ cài tự tải extension về máy, chép sẵn đường dẫn và mở trang tiện ích của trình duyệt.</p></li>
+        <li><b>Bật chế độ nhà phát triển</b><p>Trong trang <b>chrome://extensions</b>, bật công tắc <b>Chế độ dành cho nhà phát triển</b> ở góc trên bên phải.</p></li>
+        <li><b>Tải tiện ích đã giải nén</b><p>Bấm nút đó, nhấn <kbd>Ctrl</kbd>+<kbd>V</kbd> vào ô đường dẫn trên cùng, <kbd>Enter</kbd>, rồi <b>Chọn thư mục</b>. Xong!</p></li>
+      </ol>
+      <p class="note" style="margin:22px 0 0">Windows có thể hiện cảnh báo <b>“Windows protected your PC”</b> vì file mới tải từ mạng: bấm <b>More info → Run anyway</b>. Bộ cài chỉ ghi vào thư mục của tài khoản bạn (<code>%LOCALAPPDATA%\TroLyGVPoly</code>), không cần quyền quản trị. Mã nguồn đầy đủ trên GitHub.</p>
+    </div>
+  </div>
+</section>
+
+<section id="tinh-nang" style="padding-top:20px">
+  <div class="wrap">
+    <h2>Làm được gì?</h2>
+    <p class="sub2">Hai phần, bật/tắt riêng trong <b>Cài đặt</b>. Mọi thứ chạy ngay trong trình duyệt với phiên đăng nhập của bạn; phần điểm danh chỉ đọc dữ liệu, không gửi hay sửa gì trên hệ thống.</p>
+    <div class="feat">
+      <div class="card"><div class="ic">🔄</div><h3>Tự cập nhật điểm danh</h3><p>Mỗi lần mở gv.poly, các lớp đang dạy được cập nhật trong vài giây, không phải mở từng lớp.</p></div>
+      <div class="card"><div class="ic">🚨</div><h3>Lọc SV vắng nhiều</h3><p>Phân mức <b>đã quá</b>, <b>sắp quá</b>, <b>cảnh báo</b> theo % vắng và số buổi còn được nghỉ. Ngưỡng tự chỉnh.</p></div>
+      <div class="card"><div class="ic">⏰</div><h3>Nhắc điểm danh</h3><p>Thông báo khi đến giờ dạy và khi sắp hết ca mà chưa điểm danh; số đỏ hiện trên biểu tượng.</p></div>
+      <div class="card"><div class="ic">📅</div><h3>Lịch dạy & coi thi</h3><p>Xuất file <b>.ics</b> để nhập vào Google Calendar / Outlook, đủ ca, phòng, khu giảng đường.</p></div>
+      <div class="card"><div class="ic">📝</div><h3>Nhật ký vắng</h3><p>Ghi lại từng lượt vắng mới phát sinh để biết ai vừa nghỉ thêm buổi nào.</p></div>
+      <div class="card"><div class="ic">📤</div><h3>Xuất CSV</h3><p>Xuất danh sách đang xem ra Excel để gửi lớp trưởng hoặc phòng đào tạo.</p></div>
+      <div class="card"><div class="ic">🖥️</div><h3>Coi thi e360 gọn</h3><p>Giao diện gọn, dễ nhìn cho trang coi thi e360.poly.edu.vn, gom nhóm các yêu cầu của sinh viên.</p></div>
+      <div class="card"><div class="ic">✍️</div><h3>Nhập điểm nhanh</h3><p>Bảng nhập điểm trượt và phím tắt, đỡ phải bấm qua lại từng sinh viên.</p></div>
+      <div class="card"><div class="ic">👥</div><h3>Lịch coi thi</h3><p>Lịch coi thi nhóm theo ngày, kèm tên giám thị coi cùng lấy từ Bảng điều khiển gv.poly.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="cap-nhat" style="padding-top:20px">
+  <div class="wrap">
+    <div class="card upd">
+      <div>
+        <h2>Cập nhật một chạm</h2>
+        <p class="sub2" style="margin-bottom:14px">Khi có bản mới, nút <b>⬆ Cập nhật</b> sáng lên ở góc trên popup và trang chi tiết. Bấm một lần: extension tự tải bản mới nhất từ GitHub, chép đè và tự khởi động lại.</p>
+        <p class="note">Nếu bấm nút mà extension báo <b>“chưa bật cập nhật một chạm”</b> (thường do bạn cài thủ công từ file zip), hãy <a href="CaiDat.bat" download>tải CaiDat.bat</a> và chạy một lần: bộ cài tự nhận ra bản đang cài, cập nhật luôn và bật nút cho các lần sau.</p>
+      </div>
+      <div class="demo"><span>⬆ Cập nhật v1.4.0</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Câu hỏi thường gặp</h2>
+    <details><summary>Dữ liệu sinh viên có bị gửi đi đâu không?</summary><p>Không. Extension đọc dữ liệu từ gv.poly.edu.vn bằng chính phiên đăng nhập của bạn và lưu trong bộ nhớ của trình duyệt trên máy bạn. Không có máy chủ trung gian nào.</p></details>
+    <details><summary>Không dùng Windows / không muốn chạy file .bat?</summary><p>Tải <a href="https://codeload.github.com/huyhoa308/fpoly-extension/zip/refs/heads/main">bản zip</a>, giải nén ra một thư mục cố định rồi làm bước 2 và 3 ở trên với thư mục đó. Khi có bản mới, tải zip và chép đè rồi bấm ↻ trong trang tiện ích.</p></details>
+    <details><summary>Extension cập nhật dữ liệu khi nào?</summary><p>Mỗi khi bạn mở một trang gv.poly.edu.vn (cách lần trước từ 15 phút, chỉnh được), hoặc khi bấm <b>Cập nhật ngay</b>. Nhắc điểm danh dùng lịch dạy lấy từ trang Bảng điều khiển.</p></details>
+    <details><summary>Đang dùng tiện ích coi thi e360 cũ hoặc “Điểm danh Poly”?</summary><p><b>Điểm danh Poly</b>: chỉ cần bấm <b>⬆ Cập nhật</b>, tiện ích tự chuyển thành Trợ lý GV Poly, giữ nguyên dữ liệu. <b>Tiện ích coi thi e360 cũ</b>: cài Trợ lý GV Poly rồi bấm <b>Xoá</b> tiện ích e360 cũ trong chrome://extensions để không chạy trùng; các tùy chỉnh giao diện e360 vẫn giữ nguyên.</p></details>
+    <details><summary>Gỡ cài đặt thế nào?</summary><p>Bấm <b>Xoá</b> ở extension trong chrome://extensions, rồi xoá thư mục <code>%LOCALAPPDATA%\TroLyGVPoly</code> (bản cũ: <code>DiemDanhPoly</code>).</p></details>
+  </div>
+</section>
+
+<footer>Trợ lý GV Poly · Phần coi thi e360 dựa trên E360 Proctor Theme của ngaymajahve093 · Tiện ích không chính thức, không liên kết với FPT Polytechnic · <a href="https://github.com/huyhoa308/fpoly-extension">Mã nguồn</a></footer>
+
+</body>
+</html>

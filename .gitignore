@@ -1,0 +1,4 @@
+# Chương trình lưu file riêng của tác giả (đường dẫn máy cá nhân, log)
+host/
+__pycache__/
+*.log

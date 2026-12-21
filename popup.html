@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="popup">
+<header class="hero">
+  <div class="brand">
+    <img src="icons/icon48.png" alt="">
+    <div>
+      <h1>Trợ lý GV Poly</h1>
+      <div id="status"></div>
+    </div>
+  </div>
+  <button id="upd" class="upd" hidden></button>
+</header>
+<div class="wrap">
+  <div id="today" class="group" hidden></div>
+  <div id="list" class="group"></div>
+</div>
+<footer>
+  <button id="folder" title="Mở thư mục lưu file của block đang dạy" hidden>📂 Thư mục</button>
+  <button id="sync">Cập nhật ngay</button>
+  <button id="open" class="primary">Xem chi tiết</button>
+</footer>
+<script src="shared.js"></script>
+<script src="upd.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

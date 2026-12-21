@@ -1,0 +1,3 @@
+# Giữ nguyên CRLF / BOM cho file chạy trên Windows
+*.bat -text
+*.ps1 -text

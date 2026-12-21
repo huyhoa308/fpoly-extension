@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Trợ lý GV Poly",
+  "version": "2.0.0",
+  "description": "Cho giảng viên FPT Polytechnic: tự cập nhật điểm danh trên gv.poly, lọc SV vắng nhiều, nhắc điểm danh, xuất lịch; giao diện gọn cho trang coi thi e360.",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "nativeMessaging",
+    "alarms",
+    "notifications",
+    "scripting",
+    "downloads",
+    "downloads.open"
+  ],
+  "host_permissions": [
+    "https://gv.poly.edu.vn/*",
+    "https://e360.poly.edu.vn/*"
+  ],
+  "background": {
+    "service_worker": "bg.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Trợ lý GV Poly",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0CSZd/MLHk4gmEw1nzJ64CVZKBPI3N4XCwsUwR+hJeVJtAOzArKXc0Hp6pRFuHD8LCcmDGctFZeKdHxGRlUESCC+g46W3ECuO7lmvSQMAdIbjcv82eRnEo+6Q2fPRSirG+Vqz/TgRgk+izedjPDM+0v5ix9CKb83sUF01qgXUEljAWu9619Jx3gN2ywsc9uZYBHr/ACRx0XIlpQ7gNYeF3WDETPELMaxz1NoBeK1XRGEM5hlAK4r46ig0lE1Xh1e9ip/NO82Cl71O03ffZ7rCjV+SvcTabfMPhhon0nKKd1KIM2S6Zx0/VgNPPe5t+lBuQqd2NHfAaEizRQ3yGn+IwIDAQAB",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "short_name": "Trợ lý GV Poly",
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "e360/favicon.png"
+      ],
+      "matches": [
+        "https://e360.poly.edu.vn/*"
+      ]
+    }
+  ]
+}

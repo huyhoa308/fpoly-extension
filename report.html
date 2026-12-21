@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Trợ lý GV Poly</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="top hero">
+  <div class="brand"><img src="icons/icon48.png" alt=""><h1>Trợ lý GV Poly</h1></div>
+  <span id="status"></span>
+  <span class="sp"></span>
+  <input id="q" type="search" placeholder="Tìm MSSV / tên…">
+  <button id="sync">Cập nhật ngay</button>
+  <button id="csv">Xuất CSV</button>
+  <button id="folder" hidden title="Mở thư mục lưu file của block đang dạy">📂 Thư mục</button>
+  <button id="ics" title="Tải file lịch dạy + coi thi để nhập vào Google Calendar / Outlook">Xuất lịch (.ics)</button>
+  <button id="save" hidden title="Ghi lại file txt các lớp đang dạy và cập nhật Excel (máy có cài chương trình lưu file)">Lưu file</button>
+  <button id="upd" class="upd" hidden></button>
+</div>
+<div class="nav" id="nav"></div>
+<main id="main"></main>
+<script src="shared.js"></script>
+<script src="upd.js"></script>
+<script src="report.js"></script>
+</body>
+</html>
