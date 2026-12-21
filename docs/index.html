@@ -108,7 +108,7 @@
     <div class="hero-grid">
       <div>
         <h1>Điểm danh và coi thi, gọn trong một tiện ích.</h1>
-        <p class="lead">Tiện ích Chrome cho giảng viên FPT Polytechnic: tự cập nhật điểm danh trên gv.poly.edu.vn, lọc ngay sinh viên sắp bị cấm thi, nhắc khi chưa điểm danh, và làm gọn trang coi thi e360.</p>
+        <p class="lead">Tiện ích Chrome cho giảng viên FPT Polytechnic: tự cập nhật điểm danh trên gv.poly.edu.vn, lọc ngay sinh viên sắp bị cấm thi, nhắc khi chưa điểm danh, theo dõi bài tập nộp trên EduNext, và làm gọn trang coi thi e360.</p>
         <div class="cta">
           <a class="btn main" href="CaiDat.bat" download>⬇ Tải bộ cài (Windows)</a>
           <a class="btn ghost" href="#cai-dat">Xem cách cài</a>
@@ -159,6 +159,11 @@
       <div class="card"><div class="ic">📅</div><h3>Lịch dạy & coi thi</h3><p>Xuất file <b>.ics</b> để nhập vào Google Calendar / Outlook, đủ ca, phòng, khu giảng đường.</p></div>
       <div class="card"><div class="ic">📝</div><h3>Nhật ký vắng</h3><p>Ghi lại từng lượt vắng mới phát sinh để biết ai vừa nghỉ thêm buổi nào.</p></div>
       <div class="card"><div class="ic">📤</div><h3>Xuất CSV</h3><p>Xuất danh sách đang xem ra Excel để gửi lớp trưởng hoặc phòng đào tạo.</p></div>
+      <div class="card"><div class="ic">📚</div><h3>Theo dõi nộp bài EduNext</h3><p>Tự lấy bài tập của các lớp đang dạy trên edunext.fpl.edu.vn: ai đã nộp, ai chưa nộp, ngay trong trang của từng lớp.</p></div>
+      <div class="card"><div class="ic">✅</div><h3>Bài chưa chấm</h3><p>Đếm bài đã nộp mà chưa có điểm, để biết còn bao nhiêu bài phải chấm ở mỗi lớp.</p></div>
+      <div class="card"><div class="ic">🔔</div><h3>Nhắc hạn nộp</h3><p>Báo khi bài tập sắp hết hạn (trong 24 giờ) mà lớp còn sinh viên chưa nộp; hạn nộp cũng có trong file lịch .ics.</p></div>
+      <div class="card"><div class="ic">⬇️</div><h3>Tải bài nộp về máy</h3><p>Một nút tải hết bài nộp của sinh viên về thư mục bạn chọn, xếp theo Kỳ - Block / Lớp / Bài, tên file theo MSSV.</p></div>
+      <div class="card"><div class="ic">📋</div><h3>Danh sách chưa nộp</h3><p>Chép nhanh danh sách sinh viên chưa nộp để gửi lớp trưởng; bảng điểm danh có thêm cột số bài còn thiếu.</p></div>
       <div class="card"><div class="ic">🖥️</div><h3>Coi thi e360 gọn</h3><p>Giao diện gọn, dễ nhìn cho trang coi thi e360.poly.edu.vn, gom nhóm các yêu cầu của sinh viên.</p></div>
       <div class="card"><div class="ic">✍️</div><h3>Nhập điểm nhanh</h3><p>Bảng nhập điểm trượt và phím tắt, đỡ phải bấm qua lại từng sinh viên.</p></div>
       <div class="card"><div class="ic">👥</div><h3>Lịch coi thi</h3><p>Lịch coi thi nhóm theo ngày, kèm tên giám thị coi cùng lấy từ Bảng điều khiển gv.poly.</p></div>
@@ -182,10 +187,11 @@
 <section style="padding-top:0">
   <div class="wrap">
     <h2>Câu hỏi thường gặp</h2>
-    <details><summary>Dữ liệu sinh viên có bị gửi đi đâu không?</summary><p>Không. Extension đọc dữ liệu từ gv.poly.edu.vn bằng chính phiên đăng nhập của bạn và lưu trong bộ nhớ của trình duyệt trên máy bạn. Không có máy chủ trung gian nào.</p></details>
+    <details><summary>Dữ liệu sinh viên có bị gửi đi đâu không?</summary><p>Không. Extension đọc dữ liệu từ gv.poly.edu.vn và edunext.fpl.edu.vn bằng chính phiên đăng nhập của bạn và lưu trong bộ nhớ của trình duyệt trên máy bạn. Không có máy chủ trung gian nào.</p></details>
     <details><summary>Không dùng Windows / không muốn chạy file .bat?</summary><p>Tải <a href="https://codeload.github.com/huyhoa308/fpoly-extension/zip/refs/heads/main">bản zip</a>, giải nén ra một thư mục cố định rồi làm bước 2 và 3 ở trên với thư mục đó. Khi có bản mới, tải zip và chép đè rồi bấm ↻ trong trang tiện ích.</p></details>
     <details><summary>Extension cập nhật dữ liệu khi nào?</summary><p>Mỗi khi bạn mở một trang gv.poly.edu.vn (cách lần trước từ 15 phút, chỉnh được), hoặc khi bấm <b>Cập nhật ngay</b>. Nhắc điểm danh dùng lịch dạy lấy từ trang Bảng điều khiển.</p></details>
     <details><summary>Đang dùng tiện ích coi thi e360 cũ hoặc “Điểm danh Poly”?</summary><p><b>Điểm danh Poly</b>: chỉ cần bấm <b>⬆ Cập nhật</b>, tiện ích tự chuyển thành Trợ lý GV Poly, giữ nguyên dữ liệu. <b>Tiện ích coi thi e360 cũ</b>: cài Trợ lý GV Poly rồi bấm <b>Xoá</b> tiện ích e360 cũ trong chrome://extensions để không chạy trùng; các tùy chỉnh giao diện e360 vẫn giữ nguyên.</p></details>
+    <details><summary>Phần EduNext lấy dữ liệu thế nào?</summary><p>Extension mở EduNext trong một tab nền (đã đăng nhập sẵn), đọc bài tập của các lớp đang dạy ở block hiện tại rồi tự đóng tab, khoảng 1–2 phút. Bài đã hết hạn và lớp đã dạy xong được bỏ qua. Chỉ đọc, không sửa hay chấm gì trên EduNext. Bài nộp chỉ tải về khi bạn bấm <b>⬇ Tải bài nộp</b>.</p></details>
     <details><summary>Gỡ cài đặt thế nào?</summary><p>Bấm <b>Xoá</b> ở extension trong chrome://extensions, rồi xoá thư mục <code>%LOCALAPPDATA%\TroLyGVPoly</code> (bản cũ: <code>DiemDanhPoly</code>).</p></details>
   </div>
 </section>
