@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Trợ lý GV Poly",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Cho giảng viên FPT Polytechnic: tự cập nhật điểm danh trên gv.poly, lọc SV vắng nhiều, nhắc điểm danh, xuất lịch; giao diện gọn cho trang coi thi e360.",
   "permissions": [
     "storage",
@@ -15,7 +15,8 @@
   ],
   "host_permissions": [
     "https://gv.poly.edu.vn/*",
-    "https://e360.poly.edu.vn/*"
+    "https://e360.poly.edu.vn/*",
+    "https://accounts.google.com/*"
   ],
   "background": {
     "service_worker": "bg.js"

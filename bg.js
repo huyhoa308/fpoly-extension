@@ -187,7 +187,9 @@ const MODULES_DEFAULT = { dd: true, e360: true };
 const MODULE_SCRIPTS = {
   dd: [
     { id: 'dd-page', matches: ['https://gv.poly.edu.vn/*'], js: ['pagefetch.js'], runAt: 'document_start', world: 'MAIN' },
-    { id: 'dd-sync', matches: ['https://gv.poly.edu.vn/*'], js: ['shared.js', 'sync.js'], runAt: 'document_idle' }
+    { id: 'dd-sync', matches: ['https://gv.poly.edu.vn/*'], js: ['shared.js', 'sync.js'], runAt: 'document_idle' },
+    { id: 'dd-login', matches: ['https://gv.poly.edu.vn/*'], js: ['autologin.js'], runAt: 'document_idle' },
+    { id: 'dd-login-google', matches: ['https://accounts.google.com/*'], js: ['autologin-google.js'], runAt: 'document_idle' }
   ],
   e360: [
     { id: 'e360-ui', matches: ['https://e360.poly.edu.vn/Proctor/*', 'https://e360.poly.edu.vn/proctor/*'], css: ['e360/content.css'], js: ['e360/content.js'], runAt: 'document_start', allFrames: true },
