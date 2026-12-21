@@ -118,3 +118,74 @@ td:nth-child(3), td:nth-child(4) { white-space: nowrap; }
 .settings label { display: flex; gap: 10px; align-items: center; padding: 9px 16px; }
 .settings label span { flex: 1; }
 .settings input[type=number] { width: 80px; }
+
+/* ===== Nút có màu theo chức năng ===== */
+button.c-blue, button.c-green, button.c-amber, button.c-purple, button.c-teal, button.c-red {
+  color: #fff; font-weight: 600; border-color: transparent; box-shadow: 0 3px 10px rgba(0, 0, 0, .14);
+}
+button.c-blue { background: #1a73e8; }
+button.c-green { background: #188038; }
+button.c-amber { background: #e8a000; }
+button.c-purple { background: #7b4bd6; }
+button.c-teal { background: #00897b; }
+button.c-red { background: #d93025; }
+button.c-blue:hover, button.c-green:hover, button.c-amber:hover, button.c-purple:hover, button.c-teal:hover, button.c-red:hover { filter: brightness(1.08); }
+.top button.c-blue, .top button.c-green, .top button.c-amber, .top button.c-purple, .top button.c-teal { border: 2px solid rgba(255, 255, 255, .85); }
+.top button.c-blue { background: #1a73e8; } .top button.c-green { background: #188038; } .top button.c-amber { background: #e8a000; }
+.top button.c-purple { background: #7b4bd6; } .top button.c-teal { background: #00897b; }
+/* Thanh chọn mục / lớp: viền cam, nổi trên nền */
+.nav button { border: 1.5px solid #f3b98c; box-shadow: 0 2px 6px rgba(242, 112, 36, .12); }
+.nav button:hover { background: #fff1e6; border-color: var(--or); }
+td button + button { margin-left: 6px; }
+.top button.c-blue:hover { background: #1a73e8; } .top button.c-green:hover { background: #188038; } .top button.c-amber:hover { background: #e8a000; }
+.top button.c-purple:hover { background: #7b4bd6; } .top button.c-teal:hover { background: #00897b; }
+
+/* ===== Bố cục trang chi tiết: cột lớp bên trái + nội dung ===== */
+.top { flex-wrap: nowrap; }
+.top #status { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; cursor: help; }
+.top .brand { flex-shrink: 0; }
+.layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); align-items: start; }
+#side { position: sticky; top: var(--toph, 72px); max-height: calc(100vh - var(--toph, 72px)); overflow-y: auto; padding: 14px 8px 30px 18px; }
+#side .si { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; border: 0; background: transparent; box-shadow: none; border-radius: 9px; padding: 6px 10px; color: var(--ink); }
+#side .si .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#side .si:hover { background: #fff1e6; }
+#side .si.on { background: var(--ink); color: #fff; }
+#side .si.sub { padding-left: 20px; }
+#side .si.dim { color: var(--muted); }
+#side .si.on.dim { color: #fff; }
+#side .badge { background: var(--red); color: #fff; border-radius: 999px; font-size: 11px; font-weight: 700; padding: 0 7px; line-height: 18px; }
+#side .badge.soft { background: #efeae5; color: var(--muted); font-weight: 500; }
+#side .sg { font-size: 11px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; color: var(--or); margin: 16px 10px 4px; }
+#side .sc { font-size: 12px; color: var(--muted); margin: 6px 10px 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#side details.done { margin-top: 14px; }
+#side details.done summary { cursor: pointer; font-size: 12px; font-weight: 700; color: var(--muted); padding: 6px 10px; list-style-position: inside; }
+#side .sline { height: 1px; background: var(--line); margin: 14px 10px; }
+.layout main { padding: 14px 28px 48px 10px; }
+
+/* Menu "Xuất / Lưu" */
+.menu { position: relative; flex-shrink: 0; }
+.menu-list { position: fixed; background: #fff; border-radius: 12px; box-shadow: 0 14px 34px rgba(0, 0, 0, .2); padding: 6px; display: flex; flex-direction: column; min-width: 250px; z-index: 6; }
+.top .menu-list button { border: 0; text-align: left; background: transparent; box-shadow: none; color: var(--ink); font-weight: 500; padding: 8px 12px; }
+.top .menu-list button:hover { background: #fff1e6; }
+
+/* Tổng quan: thẻ từng lớp */
+.ov { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.ovc { text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px; }
+.ovc:hover { border-color: var(--or); background: #fffaf6; }
+.ovc b { font-size: 15px; }
+.ovc .muted { font-size: 12px; }
+.ovc .tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.pad { padding: 4px 4px 14px; }
+
+/* Trang lớp: ô lọc theo mức + thẻ con */
+.summary .box.f { cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+.summary .box.f:hover { border-color: #f3b98c; }
+.summary .box.on { border-color: var(--or); box-shadow: 0 0 0 2px rgba(242, 112, 36, .35); }
+.tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--line); margin: 0 0 14px; }
+.tabs button { border: 0; background: transparent; box-shadow: none; border-radius: 9px 9px 0 0; padding: 9px 18px; font-weight: 600; color: var(--muted); margin-bottom: -2px; }
+.tabs button:hover { background: #fff1e6; }
+.tabs button.on { color: var(--or); box-shadow: inset 0 -3px 0 var(--or); }
+
+/* Bảng: tiêu đề đứng yên khi cuộn */
+.card.tbl { max-height: calc(100vh - var(--toph, 72px) - 30px); overflow: auto; }
+.card.tbl th { position: sticky; top: 0; z-index: 1; }

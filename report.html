@@ -11,16 +11,25 @@
   <span id="status"></span>
   <span class="sp"></span>
   <input id="q" type="search" placeholder="Tìm MSSV / tên…">
-  <button id="sync">Cập nhật ngay</button>
-  <button id="csv">Xuất CSV</button>
-  <button id="folder" hidden title="Mở thư mục lưu file của block đang dạy">📂 Thư mục</button>
-  <button id="ics" title="Tải file lịch dạy + coi thi để nhập vào Google Calendar / Outlook">Xuất lịch (.ics)</button>
-  <button id="save" hidden title="Ghi lại file txt các lớp đang dạy và cập nhật Excel (máy có cài chương trình lưu file)">Lưu file</button>
+  <button id="sync" class="c-blue">🔄 Cập nhật ngay</button>
+  <div class="menu">
+    <button id="exp" class="c-green">⬇ Xuất / Lưu ▾</button>
+    <div class="menu-list" id="expList" hidden>
+      <button id="csv">📊 Xuất CSV danh sách đang xem</button>
+      <button id="ics" title="Lịch dạy, coi thi, hạn nộp bài để nhập vào Google Calendar / Outlook">📅 Xuất lịch (.ics)</button>
+      <button id="save" hidden title="Ghi lại file txt các lớp đang dạy và cập nhật Excel (máy có cài chương trình lưu file)">💾 Lưu file</button>
+      <button id="folder" hidden title="Mở thư mục lưu file của block đang dạy">📂 Mở thư mục</button>
+    </div>
+  </div>
   <button id="upd" class="upd" hidden></button>
 </div>
-<div class="nav" id="nav"></div>
-<main id="main"></main>
+<div class="layout">
+  <aside id="side"></aside>
+  <main id="main"></main>
+</div>
 <script src="shared.js"></script>
+<script src="en-shared.js"></script>
+<script src="fsdir.js"></script>
 <script src="upd.js"></script>
 <script src="report.js"></script>
 </body>

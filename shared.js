@@ -159,7 +159,7 @@ var DD = (() => {
   }
 
   // ===== File .ics (Google Calendar / Outlook) =====
-  function buildIcs(classes, slots, exams) {
+  function buildIcs(classes, slots, exams, dues) {
     const esc = v => String(v || '').replace(/\\/g, '\\\\').replace(/[,;]/g, m => '\\' + m).replace(/\n/g, '\\n');
     const dt = (d, t) => d.replace(/-/g, '') + 'T' + t.replace(':', '') + '00';
     const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
@@ -191,10 +191,23 @@ var DD = (() => {
       if (ev('thi-' + [x.date, x.ca, x.cls, x.code, x.room].join('-'), x.date, x.ca, 'Coi thi ' + x.cls + ' · ' + x.code + ' (' + x.room + ')',
         x.room + ' – ' + x.area, x.subject + ' · Ca ' + x.ca)) exam++;
     }
+    // Hạn nộp bài EduNext: sự kiện 30 phút kết thúc đúng giờ hạn
+    let nd = 0;
+    for (const { c, a } of dues || []) {
+      const m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/.exec(a.due || '');
+      if (!m) continue;
+      const endM = Number(m[4]) * 60 + Number(m[5]), stM = Math.max(0, endM - 30);
+      const hhmm = x => String(Math.floor(x / 60)).padStart(2, '0') + String(x % 60).padStart(2, '0') + '00';
+      const d = m[1] + m[2] + m[3];
+      L.push('BEGIN:VEVENT', 'UID:hw-' + a.aid + '@diemdanh-poly', 'DTSTAMP:' + stamp,
+        'DTSTART;TZID=Asia/Ho_Chi_Minh:' + d + 'T' + hhmm(stM), 'DTEND;TZID=Asia/Ho_Chi_Minh:' + d + 'T' + hhmm(endM),
+        'SUMMARY:' + esc('Hạn nộp ' + c.name + ' · ' + a.title), 'DESCRIPTION:' + esc(c.code + ' · EduNext'), 'END:VEVENT');
+      nd++;
+    }
     L.push('END:VCALENDAR');
     // Dòng dài > 75 byte phải gập theo chuẩn iCalendar
     const fold = line => { const out = []; let cur = ''; for (const ch of line) { if (new TextEncoder().encode(cur + ch).length > 74) { out.push(cur); cur = ' ' + ch; } else cur += ch; } out.push(cur); return out.join('\r\n'); };
-    return { text: L.map(fold).join('\r\n') + '\r\n', teach, exam, skipped };
+    return { text: L.map(fold).join('\r\n') + '\r\n', teach, exam, skipped, dues: nd };
   }
 
   return { CA, sessionDate, place, lichHoc, todayPlan, buildIcs, folderName, fileName, buildTxt, DEFAULTS, settings, classify, remaining, LEVEL, dayVN, today, isActive, timeAgo };

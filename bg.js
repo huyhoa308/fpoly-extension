@@ -121,7 +121,7 @@ async function checkReminders() {
   }
 }
 
-chrome.notifications.onClicked.addListener(id => { chrome.tabs.create({ url: NOTIF_URL }); chrome.notifications.clear(id); });
+chrome.notifications.onClicked.addListener(id => { chrome.tabs.create({ url: id.startsWith('hw|') ? REPORT : NOTIF_URL }); chrome.notifications.clear(id); });
 chrome.alarms.onAlarm.addListener(a => { if (a.name === 'dd-remind') checkReminders(); });
 chrome.runtime.onInstalled.addListener(() => chrome.alarms.create('dd-remind', { periodInMinutes: 1 }));
 chrome.runtime.onStartup.addListener(() => chrome.alarms.create('dd-remind', { periodInMinutes: 1 }));
@@ -189,7 +189,9 @@ const MODULE_SCRIPTS = {
     { id: 'dd-page', matches: ['https://gv.poly.edu.vn/*'], js: ['pagefetch.js'], runAt: 'document_start', world: 'MAIN' },
     { id: 'dd-sync', matches: ['https://gv.poly.edu.vn/*'], js: ['shared.js', 'sync.js'], runAt: 'document_idle' },
     { id: 'dd-login', matches: ['https://gv.poly.edu.vn/*'], js: ['autologin.js'], runAt: 'document_idle' },
-    { id: 'dd-login-google', matches: ['https://accounts.google.com/*'], js: ['autologin-google.js'], runAt: 'document_idle' }
+    { id: 'dd-login-google', matches: ['https://accounts.google.com/*'], js: ['autologin-google.js'], runAt: 'document_idle' },
+    { id: 'en-hook', matches: ['https://edunext.fpl.edu.vn/*'], js: ['edunext-hook.js'], runAt: 'document_start', world: 'MAIN' },
+    { id: 'en-data', matches: ['https://edunext.fpl.edu.vn/*'], js: ['edunext.js'], runAt: 'document_start' }
   ],
   e360: [
     { id: 'e360-ui', matches: ['https://e360.poly.edu.vn/Proctor/*', 'https://e360.poly.edu.vn/proctor/*'], css: ['e360/content.css'], js: ['e360/content.js'], runAt: 'document_start', allFrames: true },
@@ -219,4 +221,4 @@ chrome.runtime.onInstalled.addListener(syncModules);
 chrome.runtime.onStartup.addListener(async () => { if (!(await chrome.scripting.getRegisteredContentScripts()).length) syncModules(); });
 chrome.storage.onChanged.addListener(ch => { if (ch.modules) syncModules(); });
 
-importScripts('e360/bg-e360.js');
+importScripts('e360/bg-e360.js', 'en-shared.js', 'bg-edunext.js');
