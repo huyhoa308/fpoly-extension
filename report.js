@@ -269,29 +269,42 @@ function showMissing(c, a) {
   navigator.clipboard.writeText(text).then(() => alert(text + '\n\n(Đã chép danh sách, dán để gửi lớp trưởng)'), () => alert(text));
 }
 
-// Tải bài nộp về <thư mục đã chọn>\<Kỳ> - Block N\<Lớp>\BaiTap\<Bài>\ ; bài nộp dạng link ghi vào LinkNopBai.csv
+// Tải bài nộp về <thư mục đã chọn>\<Kỳ> - Block N\<Lớp>\BaiTap\<Mã môn>\<Bài>\ ; bài nộp dạng link ghi vào LinkNopBai.csv
 async function downloadSubs(c, a, btn) {
   let root;
-  try { root = await FSDIR.root(true); } catch (e) { return; }
+  try { root = await FSDIR.root(true); } catch (e) { if (e.name !== 'AbortError') alert(e.message); return; }
   if (!root) { alert('Chưa cho phép ghi vào thư mục. Chọn lại thư mục trong Cài đặt.'); return; }
-  const d = await FSDIR.dir(root, [DD.folderName(c), c.name, 'BaiTap', a.title]);
   const label = btn.textContent;
-  let ok = 0, skip = 0, fail = [];
+  btn.disabled = true;
+  try { await saveSubs(root, c, a, btn); } catch (e) { alert('Không lưu được bài nộp: ' + e.message); }
+  btn.textContent = label; btn.disabled = false;
+}
+
+async function saveSubs(root, c, a, btn) {
+  // Hai bài trùng tên trong cùng lớp thì thêm mã bài để không ghi đè nhau
+  const same = hwOf(c).some(o => o.aid !== a.aid && FSDIR.safe(o.title).toLowerCase() === FSDIR.safe(a.title).toLowerCase());
+  const path = [DD.folderName(c), c.name, 'BaiTap', c.code, a.title + (same ? ' (' + a.aid + ')' : '')];
+  const d = await FSDIR.dir(root, path);
+  // Bản nộp nào đã tải: { 'mã bài|MSSV': 'id file Drive|giờ nộp' }. Khác bản đang có thì tải lại
+  const { dl = {} } = await chrome.storage.local.get('dl');
+  let ok = 0, again = 0, skip = 0, fail = [];
   const files = a.done.filter(s => s.file);
   for (let i = 0; i < files.length; i++) {
     const s = files[i];
-    btn.textContent = `Đang tải ${i + 1}/${files.length}…`; btn.disabled = true;
+    btn.textContent = `Đang tải ${i + 1}/${files.length}…`;
     const ext = (/\.([\w]{1,8})$/.exec(s.fname) || [])[1];
     const name = FSDIR.safe(s.roll + '_' + s.name + (ext ? '.' + ext : ''));
-    if (await FSDIR.exists(d, name)) { skip++; continue; }
+    const id = EN.driveId(s.file), key = a.aid + '|' + s.roll, ver = id + '|' + (s.time || '');
+    const had = await FSDIR.exists(d, name);
+    if (had && dl[key] === ver) { skip++; continue; }
     try {
-      const id = EN.driveId(s.file);
       if (!id) throw new Error('không đọc được link Drive');
       const r = await fetch('https://drive.usercontent.google.com/download?id=' + encodeURIComponent(id) + '&export=download&confirm=t', { credentials: 'include' });
       const ct = r.headers.get('content-type') || '';
       if (!r.ok || ct.includes('text/html')) throw new Error(r.ok ? 'Drive không cho tải (chưa có quyền xem file?)' : 'HTTP ' + r.status);
       await FSDIR.write(d, name, await r.blob());
-      ok++;
+      if (dl[key] && dl[key] !== ver) again++; else ok++;
+      dl[key] = ver; await chrome.storage.local.set({ dl });
     } catch (e) { fail.push(s.roll + ' ' + s.name + ': ' + e.message); }
   }
   const links = a.done.filter(s => s.link);
@@ -301,9 +314,8 @@ async function downloadSubs(c, a, btn) {
     await FSDIR.write(d, 'LinkNopBai.csv', new Blob(['\ufeff' + csv], { type: 'text/csv' }));
   }
   if (fail.length) await FSDIR.write(d, 'LoiTai.txt', new Blob([fail.join('\r\n')], { type: 'text/plain' }));
-  btn.textContent = label; btn.disabled = false;
-  alert(`Đã lưu vào ${root.name}\\${DD.folderName(c)}\\${c.name}\\BaiTap\\${FSDIR.safe(a.title)}\n` +
-    `${ok} file mới` + (skip ? `, ${skip} file đã có (bỏ qua)` : '') + (links.length ? `, ${links.length} bài nộp dạng link (LinkNopBai.csv)` : '') +
+  alert(`Đã lưu vào ${[root.name].concat(path.map(FSDIR.safe)).join('\\')}\n` +
+    `${ok} file mới` + (again ? `, ${again} file nộp lại (đã thay bản mới)` : '') + (skip ? `, ${skip} file đã có (bỏ qua)` : '') + (links.length ? `, ${links.length} bài nộp dạng link (LinkNopBai.csv)` : '') +
     (fail.length ? `\n${fail.length} file lỗi (xem LoiTai.txt):\n` + fail.slice(0, 5).join('\n') : ''));
 }
 
@@ -333,7 +345,7 @@ function folderCard() {
   fc.append(el('h2', '', 'Thư mục lưu file'));
   const l = el('label');
   const info = el('span', 'muted', 'Chưa chọn: bài nộp, CSV, lịch .ics sẽ hỏi chọn thư mục (bài nộp) hoặc tải về thư mục Downloads.');
-  FSDIR.get().then(h => { if (h) info.textContent = 'Đang lưu vào thư mục: ' + h.name + '  (bài nộp: ' + h.name + '\\<Kỳ> - Block N\\<Lớp>\\BaiTap\\<Bài>\\)'; });
+  FSDIR.get().then(h => { if (h) info.textContent = 'Đang lưu vào thư mục: ' + h.name + '  (bài nộp: ' + h.name + '\\<Kỳ> - Block N\\<Lớp>\\BaiTap\\<Mã môn>\\<Bài>\\)'; });
   const b = el('button', 'c-amber', '📁 Chọn thư mục…');
   b.onclick = async () => { try { const h = await FSDIR.choose(); info.textContent = 'Đang lưu vào thư mục: ' + h.name; } catch (e) { } };
   l.append(info, b); fc.append(l);
